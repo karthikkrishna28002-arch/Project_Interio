@@ -1,1 +1,0 @@
-Put local assets here if you prefer. Using https://picsum.photos for mocks.

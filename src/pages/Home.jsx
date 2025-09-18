@@ -1,25 +1,33 @@
-import { Box, Typography } from '@mui/material'
 import Hero from '../components/organisms/Hero.jsx'
-import CategoryCard from '../components/molecules/CategoryCard.jsx'
 import ProductCard from '../components/molecules/ProductCard.jsx'
-import { categories, products } from '../utils/mockData.js'
+import products from '../utils/mockData.js'
+import { Box, Typography, Grid } from '@mui/material'
 import useCart from '../hooks/useCart.js'
-import { toast } from 'react-toastify'
 
 export default function Home() {
   const { add } = useCart()
-  const onAdd = (p) => { add(p); toast.success('Added to cart') }
 
   return (
-    <Box className="container" sx={{ py: 3 }}>
+    <Box>
+      {/* Hero Section */}
       <Hero />
-      <Typography variant="h2" sx={{ mb: 2 }}>Browse Categories</Typography>
-      
 
-      <Typography variant="h2" sx={{ mt: 6, mb: 2 }}>Trending Products</Typography>
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
-        {products.slice(0,8).map(p => <ProductCard key={p.id} product={p} onAdd={onAdd} />)}
-      </div>
+      {/* Trending Products Section */}
+      <Box sx={{ py: 6, px: { xs: 2, md: 6 } }}>
+        <Typography
+          variant="h4"
+          sx={{ textAlign: 'center', fontWeight: 'bold', mb: 4 }}
+        >
+          Trending Products
+        </Typography>
+        <Grid container spacing={3}>
+          {products.slice(0, 6).map((product) => (
+            <Grid item xs={12} sm={6} md={4} key={product.id}>
+              <ProductCard product={product} onAdd={add} />
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
     </Box>
   )
 }

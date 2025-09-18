@@ -1,6 +1,5 @@
-@use "src/styles/_variables.scss" as *;
-
-* { box-sizing: border-box; }
+@use "./variables" as *;
+*{ box-sizing: border-box; }
 html, body, #root { height: 100%; }
 body { margin: 0; }
 
@@ -10,11 +9,14 @@ body { margin: 0; }
   padding-inline: var(--container-padding);
 }
 
-.grid {
-  display: grid;
-  gap: $gap;
-}
+.grid { display: grid; gap: $space-6; }
 
-.card-shadow {
-  box-shadow: $shadow;
-}
+.card-shadow { box-shadow: $shadow-card; }
+
+/* Smooth image corners */
+img { border-radius: $radius-sm; }
+
+/* Utility for fixed media ratio (uses modern aspect-ratio) */
+.ratio-4x3 { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.ratio-16x9 { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+

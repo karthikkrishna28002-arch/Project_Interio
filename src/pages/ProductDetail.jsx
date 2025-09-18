@@ -1,9 +1,10 @@
 import { Box, Typography, Rating } from '@mui/material'
 import { useParams } from 'react-router-dom'
-import { products } from '../utils/mockData.js'
+
 import AppButton from '../components/atoms/AppButton.jsx'
 import useCart from '../hooks/useCart.js'
 import { toast } from 'react-toastify'
+import products from '../utils/mockData.js'
 
 export default function ProductDetail() {
   const { id } = useParams()

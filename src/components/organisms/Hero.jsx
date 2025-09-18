@@ -6,11 +6,11 @@ export default function Hero() {
   return (
     <Box sx={{
       position:'relative',
-      borderRadius: 4,
+      borderRadius: 1,
       overflow:'hidden',
       mb: 4
     }}>
-      <Box component="img" src="https://picsum.photos/seed/hero/1600/600" alt="hero" sx={{ width:'100%', height: { xs: 240, md: 420 }, objectFit:'cover' }} />
+      <Box component="img" src="https://cdn.mos.cms.futurecdn.net/x4RnqAU6f9mSgLVomm7Nqe.jpg" alt="hero" sx={{ width:'100%', height: { xs: 240, md: 420 }, objectFit:'cover' }} />
       <Box sx={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center' }}>
         <Box sx={{ backdropFilter:'blur(2px)', p: 3, borderRadius: 3, bgcolor: 'rgba(255,255,255,0.7)' }}>
           <Typography variant="h2" align="center">Interior Elegance</Typography>

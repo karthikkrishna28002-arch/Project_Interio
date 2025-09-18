@@ -12,7 +12,9 @@ import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
 // import OrderConfirmation from './hooks/orderConfirmation.js'
 import useCart from './hooks/useCart.js'
-
+import './styles/global.scss'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 export default function App() {
   return (
     <>
@@ -27,6 +29,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
           <Route path='/useCart' element={<useCart />} />
+          <Route path='/Login' element={<Login/>} />
+          <Route path="/register" element={<Register />} />
           {/* <Route path="/order-confirmation" element={<OrderConfirmation />} /> */}
         </Route>
       </Routes>
